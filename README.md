@@ -1,27 +1,69 @@
-# LogLens - find all your log problems fast
+# LogLens
 
-LogLens is a really simple program that tells you what's happening in your logs. It is useful for developers, IT staff, customers, and anybody who has a computer. You don't really need to know anything about log files to get started. It finds problems in your files, so you can use it to make decisions about your system. Your data is always 100% secure.
+LogLens is a Python command line which counts records in CSV log files. This program is designed for undergraduates in computer studies and technical interns who have knowledge about CSV files and command lines, but are new to LogLens.
 
-## Requirements and things
+LogLens allows you to:
 
-You need Python. Most computers already have it, and version 3.6 or later should be good enough. It works on Windows, Mac, and Linux. Other than that, there is not much to know.
+- Count all records in a CSV log file.
+- Count records by particular log level: `INFO`, `WARN`, or `ERROR`.
 
-## Get started
+LogLens runs on your local computer without changing or uploading any files. It does not repair log files or diagnose system failures.
 
-First, get the project files from GitHub. Then install the program using `pip install log-lens` and run it by typing `loglens`. If you can't make it work, see docs/INSTALL.md. You probably won't need those instructions.
+## Requirements
 
-## Using the program
+- Python 3.10 or newer.
+- A CSV log file (sample file) included in this repository.
 
-Run the following command after you have found the correct folder:
+LogLens uses only the Python standard library. No additional packages are required.
 
-`loglens --input mylog.csv --severity error`
+## getting started
 
-The software scans your log, fixes mistakes, and shows you what went wrong. You will see a number once it is finished. You can also run it on real production files without worrying about any side effects.
+1. Download and extract the files from this GitHub repository.
+2. In a terminal window, change the directory to the root of the repository (the one which contains `loglens.py`).
+3. Execute the following command to calculate the number of ERROR records in the sample CSV file:
 
-## Input format
+```bash
+   python loglens.py --file data/sample_logs.csv --level ERROR
+   ```
 
-The input should be a CSV file. Log files tend to have fields describing the time and what happened, but LogLens is flexible and will work with whatever columns your monitoring system uses. A small example is included somewhere in this repository.
+   Expected output:
 
-## Questions
+   ```text
+   Records matching ERROR: 2
+   ```
 
-If something doesn't work, just contact the developers or create an issue. Make sure you describe the problem so somebody can help. This is a basic tool, so the instructions should be pretty obvious.
+If your system requires `python3` or `py` for launching Python scripts, use these commands instead of `python`.
+
+Detailed installation instructions can be found in the [Installation and Usage Guide](docs/INSTALL.md).
+
+## CSV input format
+
+Your CSV file must contain the following column headers:
+
+| Column | Description |
+| --- | --- |
+| `timestamp` | The time of the recorded event. |
+| `level` | The log level: `INFO`, `WARN` or `ERROR`. |
+| `message` | A description of the recorded event. |
+
+Log levels should be specified in all capital letters.
+
+For an example of the necessary format, check out the [sample CSV file](data/sample_logs.csv).
+
+## Command line options
+
+| Option | Requirement | Description |
+| --- | --- | --- |
+| `--file` | Required | Specifies the path to the CSV file. |
+| `--level` | Optional | Filters records by `INFO`, `WARN`, or `ERROR`. |
+| `--help` | Optional | Displays available command-line options. |
+
+If `--level` is not provided, LogLens counts all records in the CSV file.
+
+## Getting help
+
+If you encounter any issues, check the troubleshooting section in the [Installation and Usage Guide](docs/INSTALL.md#troubleshooting).
+
+In case the issue persists, open an issue in this GitHub repository with a description of the issue and the command used along with the error message.
+
+Do not publish any private or sensitive logs. In case an example is required, provide a sanitized CSV file containing non sensitive information.
