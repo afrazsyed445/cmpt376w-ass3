@@ -62,7 +62,7 @@ If `--level` is not provided, LogLens counts all records in the CSV file.
 
 ## Getting help
 
-If you encounter any issues, check the troubleshooting section in the [Installation and Usage Guide](docs/INSTALL.md#troubleshooting).
+If you encounter any issues, check the troubleshooting section in the [Installation and Usage Guide](docs/INSTALL.md#5-troubleshooting).
 
 In case the issue persists, open an issue in this GitHub repository with a description of the issue and the command used along with the error message.
 
